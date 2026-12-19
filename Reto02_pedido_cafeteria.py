@@ -76,11 +76,7 @@ table.add_column("DATO", style="cyan", justify="center")
 
 table.add_row("Cliente" , f"{nombre}")
 table.add_row("Subtotal" , f"{subtotal:.2f} €")
-if subtotal <10:
-    porcentaje_descuento = 0
-    table.add_row("Descuento %", 0)
-else:
-    table.add_row("Descuento %" , f"{porcentaje_descuento}")
+table.add_row("Descuento", f"{porcentaje_descuento} %")
 table.add_row("Descuento aplicado (€)" , f"{descuento:.2f} €")
 table.add_row("Precio final (€)" , f"{total:.2f} €")
 Console().print(table)
