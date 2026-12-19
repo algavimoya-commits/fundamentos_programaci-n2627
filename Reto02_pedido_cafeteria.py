@@ -2,6 +2,7 @@
 
 from rich.console import Console
 from rich.table import Table
+from rich.prompt import Prompt, IntPrompt
 
 table = Table(title = "Información de precios")
 table.add_column("Producto", style="cyan", justify="center")
@@ -18,7 +19,10 @@ precios = [1.50, 3.00, 2.00]
 cantidades = []
 
 # INTERACCIÓN CON EL USUARIO
-from rich.prompt import Prompt
 
-nombre = Prompt.ask("Dinos tu nombre por favor:")
+
+nombre = Prompt.ask("Dinos tu nombre por favor")
+for i in range(len(productos)):
+    print(f"{productos[i]}  {precios[i]}")
+cantidades = IntPrompt.ask("¿Que vas a querer?")
 
