@@ -49,6 +49,8 @@ total = subtotal - descuento
 # 6. Presenta con Rich una tabla con las columnas «Producto», «Precio», «Cantidad» e «Importe».
 # Incluye los tres productos, aunque alguno tenga cantidad cero.
 
+# A la hora de traducir los datos a una tabla Rich los valores numericos de tipo int y float deben convertirse en str
+#para que los interprete como texto
 
 table = Table(title = "INFORMACIÓN DE PEDIDO")
 table.add_column("PRODUCTO", style="cyan", justify="center")
@@ -56,7 +58,14 @@ table.add_column("PRECIO" , style="cyan", justify="center")
 table.add_column("CANTIDAD" , style="cyan", justify="center")
 table.add_column("IMPORTE" , style="cyan", justify="center")
 
-for i in range(table):
-    table.add_row(productos[i], precios[i], cantidades[i], subtotal[i])
-    Console().print(table)
+for i in range(len(productos)):
+    importe = precios[i] * cantidades[i]
+
+table.add_row(
+        productos[i],
+        f"{precios[i]:.2f} EUR",
+        str(cantidades[i]),
+        f"{importe:.2f} EUR")
+
+Console().print(table)
 
