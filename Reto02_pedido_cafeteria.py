@@ -45,3 +45,15 @@ else:
 
 descuento = subtotal * porcentaje_descuento/100
 total = subtotal - descuento
+
+# 6. Presenta con Rich una tabla con las columnas «Producto», «Precio», «Cantidad» e «Importe».
+# Incluye los tres productos, aunque alguno tenga cantidad cero.
+
+table = Table(title = "INFORMACIÓN DE PEDIDO")
+table.add_column("PRODUCTO", style="cyan", justify="center")
+table.add_column("PRECIO" , style="cyan", justify="center")
+table.add_column("CANTIDAD" , style="cyan", justify="center")
+table.add_column("IMPORTE" , style="cyan", justify="center")
+
+table.add_row("Su pedido",f"{productos}",f"{precios}", f"{cantidades}",f"{subtotal:.2f} EUR",)
+Console().print(table)
