@@ -16,7 +16,7 @@ Console().print(table)
 # LISTA DE PRODUCTOS
 productos = ['cafe', 'bocadillo', 'zumo']
 precios = [1.50, 3.00, 2.00]
-cantidades = []
+cantidades =[]
 
 # INTERACCIÓN CON EL USUARIO
 
@@ -26,3 +26,4 @@ for i in range(len(productos)):
     print(f"{productos[i]}  {precios[i]}")
     cantidades = IntPrompt.ask("¿Que vas a querer?")
 
+cantidades.append(cantidades)
