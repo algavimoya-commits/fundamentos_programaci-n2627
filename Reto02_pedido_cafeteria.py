@@ -24,5 +24,5 @@ cantidades = []
 nombre = Prompt.ask("Dinos tu nombre por favor")
 for i in range(len(productos)):
     print(f"{productos[i]}  {precios[i]}")
-cantidades = IntPrompt.ask("¿Que vas a querer?")
+    cantidades = IntPrompt.ask("¿Que vas a querer?")
 
