@@ -80,3 +80,11 @@ table.add_row("Descuento", f"{porcentaje_descuento} %")
 table.add_row("Descuento aplicado (€)" , f"{descuento:.2f} €")
 table.add_row("Precio final (€)" , f"{total:.2f} €")
 Console().print(table)
+
+#8. Añade un mensaje con color según el resultado
+if subtotal == 0 :
+    Console().print("Debe seleccionar productos", style=" bold yellow")
+elif subtotal < 10:
+    Console().print("El descuento se aplica a partir de 10 €", style=" bold cyan")
+else:
+    Console().print("Tiene un 10 % de descuento", style=" bold green")
