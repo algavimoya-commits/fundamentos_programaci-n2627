@@ -23,7 +23,25 @@ cantidades =[]
 
 nombre = Prompt.ask("Dinos tu nombre por favor")
 for i in range(len(productos)):
-    print(f"{productos[i]}  {precios[i]}")
-    cantidades = IntPrompt.ask("¿Que vas a querer?")
+    print(f"{productos[i]}  {precios[i]:.2f} EUR")
+    cantidad = IntPrompt.ask("¿Que vas a querer?")
+    cantidades.append(cantidad)
 
-cantidades.append(cantidades)
+
+#4. Usa otro bucle para calcular el importe de cada producto (precio * cantidad) y acumularlo en una variable subtotal,
+#inicialmente igual a cero.
+
+subtotal = 0.0
+for i in range(len(cantidades)):
+    importe = precios[i] * cantidades[i]
+    subtotal= subtotal + importe
+
+# 5. Decide el porcentaje de descuento con if / else y calcula:
+
+if subtotal >= 10:
+    porcentaje_descuento = 10
+else:
+    porcentaje_descuento = 0
+
+descuento = subtotal * porcentaje_descuento/100
+total = subtotal - descuento
