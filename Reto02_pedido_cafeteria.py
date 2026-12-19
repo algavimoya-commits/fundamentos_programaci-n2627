@@ -24,7 +24,7 @@ cantidades =[]
 nombre = Prompt.ask("Dinos tu nombre por favor")
 for i in range(len(productos)):
     print(f"{productos[i]}  {precios[i]:.2f} EUR")
-    cantidad = IntPrompt.ask("¿Que vas a querer?")
+    cantidad = IntPrompt.ask("¿Cuantos vas a querer?")
     cantidades.append(cantidad)
 
 
@@ -61,7 +61,7 @@ table.add_column("IMPORTE" , style="cyan", justify="center")
 for i in range(len(productos)):
     importe = precios[i] * cantidades[i]
 
-table.add_row(
+    table.add_row(
         productos[i],
         f"{precios[i]:.2f} EUR",
         str(cantidades[i]),
