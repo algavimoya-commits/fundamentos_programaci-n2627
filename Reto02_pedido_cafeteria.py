@@ -8,9 +8,9 @@ table = Table(title = "Información de precios")
 table.add_column("Producto", style="cyan", justify="center")
 table.add_column("Precio" , style="cyan", justify="center")
 
-table.add_row("CAFE", "1.5 EUR")
-table.add_row("BOCADILLO", "3 EUR")
-table.add_row("ZUMO", "2 EUR")
+table.add_row("CAFE", "1.5 €")
+table.add_row("BOCADILLO", "3 €")
+table.add_row("ZUMO", "2 €")
 Console().print(table)
 
 # LISTA DE PRODUCTOS
@@ -23,7 +23,7 @@ cantidades =[]
 
 nombre = Prompt.ask("Dinos tu nombre por favor")
 for i in range(len(productos)):
-    print(f"{productos[i]}  {precios[i]:.2f} EUR")
+    print(f"{productos[i]}  {precios[i]:.2f} €")
     cantidad = IntPrompt.ask("¿Cuantos vas a querer?")
     cantidades.append(cantidad)
 
@@ -63,9 +63,24 @@ for i in range(len(productos)):
 
     table.add_row(
         productos[i],
-        f"{precios[i]:.2f} EUR",
+        f"{precios[i]:.2f} €",
         str(cantidades[i]),
-        f"{importe:.2f} EUR")
+        f"{importe:.2f} €")
 
 Console().print(table)
 
+
+table = Table(title= "TICKET FINAL")
+table.add_column("CONCEPTO", style="cyan", justify="center")
+table.add_column("DATO", style="cyan", justify="center")
+
+table.add_row("Cliente" , f"{nombre}")
+table.add_row("Subtotal" , f"{subtotal:.2f} €")
+if subtotal <10:
+    porcentaje_descuento = 0
+    table.add_row("Descuento %", 0)
+else:
+    table.add_row("Descuento %" , f"{porcentaje_descuento}")
+table.add_row("Descuento aplicado (€)" , f"{descuento:.2f} €")
+table.add_row("Precio final (€)" , f"{total:.2f} €")
+Console().print(table)
