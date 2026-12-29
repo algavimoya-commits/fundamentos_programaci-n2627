@@ -1,54 +1,59 @@
 # Entradas de cine
 
-# TABLA DE DESUCENTOS
-
-precio_base = 8
-
-print("Muy buenas, esta es nuestra tabla de descuentos")
-
 from rich.console import Console
 from rich.table import Table
 
-tabla = Table(title="Tabla de descuentos")
-tabla.add_column("Edad", style="cyan", no_wrap=True)
-tabla.add_column("Descuento", style="cyan", no_wrap=True)
-tabla.add_row("Menores de 12 años", "25% de descuento")
-tabla.add_row("Mayores de 65 años", "25% de descuento")
 
-Console().print(tabla)
+precio_base = 8.0
+consola = Console()
+consola.print("[bold cyan]Compra de entradas de cine[/bold cyan]")
 
-# DATOS DEL USUSARIO
+# Datos de entrada: todas las entradas usan la edad de quien compra.
+edad = int(input("Edad de la persona que compra: "))
+cantidad_entradas = int(input("Cantidad de entradas que deseas comprar: "))
+presupuesto = float(
+    input("Presupuesto disponible en EUR: ").replace(",", ".")
+)
 
-print("Dame tu nombre, por favor: ")
-nombre = input()
-print("Dame tu edad, para ver si podemos aplicar algún descuento: ")
-edad = int(input())
-print("Dame tu presupuesto para ver cuantas entradas podemos sacar, por favor: ")
-
-presupuesto = float(input().replace(",", "."))
-
-# DESCUENTOS POR EDAD
-
-if edad <= 12:
-    precio_descuento = precio_base - (precio_base * 25/100)
-    print("Los menores de 12 años tienen un 25% de descuento")
-elif 12 <= edad <= 65:
-    precio_descuento=precio_base
-    print("En esta franja de edad no presentamos descuentos, lo sentimos")
+# Descuento por edad, incluidos los límites de 12 y 65 años.
+if edad < 12:
+    porcentaje_descuento = 50
+elif edad >= 65:
+    porcentaje_descuento = 25
 else:
-    precio_descuento=precio_base - (precio_base* 50/100)
-    print("Los mayores de 65 presentan un 50% de descuento")
+    porcentaje_descuento = 0
 
-# ENTRADAS Y DEVOLUCIÓN AL CLIENTE
-from rich import print
+# Coste de la cantidad solicitada.
+descuento_por_entrada = precio_base * porcentaje_descuento / 100
+precio_por_entrada = precio_base - descuento_por_entrada
+total = precio_por_entrada * cantidad_entradas
 
-entradas = int(presupuesto/precio_descuento)
-devolucion = float(presupuesto % precio_descuento)
+# Resumen con los ocho datos solicitados en el enunciado.
+tabla = Table(title="Resumen de la compra")
+tabla.add_column("Concepto", style="cyan", no_wrap=True)
+tabla.add_column("Valor", no_wrap=True)
+tabla.add_row("Edad", f"{edad} años")
+tabla.add_row("Cantidad de entradas", str(cantidad_entradas))
+tabla.add_row("Precio base", f"{precio_base:.2f} EUR")
+tabla.add_row("Porcentaje de descuento", f"{porcentaje_descuento} %")
+tabla.add_row("Descuento por entrada", f"{descuento_por_entrada:.2f} EUR")
+tabla.add_row("Precio final por entrada", f"{precio_por_entrada:.2f} EUR")
+tabla.add_row("Presupuesto", f"{presupuesto:.2f} EUR")
+tabla.add_row("Total", f"{total:.2f} EUR")
+consola.print(tabla)
 
-if presupuesto < entradas:
-    print("No tiene suficiente dinero para las entradas")
+# El presupuesto exacto también permite comprar todas las entradas.
+if presupuesto >= total:
+    dinero_sobrante = presupuesto - total
+    consola.print(
+        f"Presupuesto suficiente. Sobran {dinero_sobrante:.2f} EUR.",
+        style="green",
+        highlight=False,
+    )
 else:
-    print(f"Aqui tienes, {nombre} tu(s) {int(entradas)} entrada(s) , y tus vueltas son {devolucion:.2f}")
-
-
-
+    dinero_faltante = total - presupuesto
+    consola.print(
+        f"Presupuesto insuficiente. Faltan {dinero_faltante:.2f} EUR.",
+        style="red",
+        highlight=False,
+    )
